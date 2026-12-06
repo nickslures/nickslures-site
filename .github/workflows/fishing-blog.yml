@@ -1,0 +1,72 @@
+name: Fishing Blog Post
+
+on:
+  schedule:
+    # 13:00 UTC Tuesday and Friday = 8 AM Eastern / 5 AM Pacific (standard time).
+    # Tuesday runs write the seasonal post; Friday runs take the rotation
+    # (technique -> beginner -> species -> gear & conservation).
+    - cron: '0 13 * * 2,5'
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "Post type (auto follows the calendar)"
+        required: false
+        default: "auto"
+        type: choice
+        options: [auto, seasonal, technique, beginner, species, gear-care]
+      topic:
+        description: "Optional exact topic (blank lets the calendar choose)"
+        required: false
+        type: string
+      dry_run:
+        description: "Dry run only (writes nothing)"
+        required: false
+        default: "true"
+        type: choice
+        options: ["true", "false"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fishing-blog-writes
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install OpenAI client
+        run: npm install --no-save --package-lock=false openai
+
+      - name: Write post
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          BLOG_SLOT: ${{ github.event.inputs.slot || 'auto' }}
+          BLOG_TOPIC: ${{ github.event.inputs.topic || '' }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.dry_run }}" != "false" ]; then
+            node blog-automation/generate-post.js --dry-run
+          else
+            node blog-automation/generate-post.js
+          fi
+
+      - name: Commit and push
+        if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.dry_run == 'false' }}
+        run: |
+          git config user.name "nickslures-blog-bot"
+          git config user.email "actions@github.com"
+          git add blog
+          if git diff --cached --quiet; then echo "Nothing new to commit."; exit 0; fi
+          git commit -m "Blog post $(date -u +%Y-%m-%d)"
+          for n in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin main && exit 0
+            echo "Push attempt $n failed, retrying..."; sleep 5
+          done
+          exit 1

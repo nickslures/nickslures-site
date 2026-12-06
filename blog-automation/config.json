@@ -1,0 +1,10 @@
+{
+  "siteUrl": "https://nickslures-site.pages.dev",
+  "blogPath": "/blog/",
+  "blogTitle": "Fish On Field Notes",
+  "blogTagline": "Seasonal fishing tips, techniques and species guides from Nick's Lures.",
+  "storeUrl": "https://nickslures.com",
+  "storeName": "Fish On Nick's Lures",
+  "postsPerIndexPage": 12,
+  "model": "gpt-5.5"
+}

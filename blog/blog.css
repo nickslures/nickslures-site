@@ -1,0 +1,64 @@
+:root{
+  --yellow:#ffd11a;
+  --black:#0b0b0b;
+  --charcoal:#171717;
+  --gray:#f7f7f5;
+  --text:#111;
+  --muted:#5f5f5f;
+  --line:#e6e4de;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;color:var(--text);background:#fff;line-height:1.6}
+a{color:inherit}
+
+.topbar{background:var(--yellow);color:#000;text-align:center;font-weight:900;letter-spacing:.03em;font-size:.8rem;padding:.45rem 1rem;text-transform:uppercase}
+.header{background:var(--black);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{max-width:1120px;margin:auto;padding:.9rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.brand-mark{width:48px;height:48px;border-radius:14px;background:var(--yellow);display:grid;place-items:center;font-size:1.4rem}
+.brand-name{font-size:1.3rem;font-weight:900;line-height:.95;letter-spacing:-.03em}
+.brand-name span{display:block;color:var(--yellow);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-top:.2rem}
+.links{display:flex;gap:1.1rem}
+.links a{font-size:.85rem;font-weight:800;text-transform:uppercase;text-decoration:none;color:#ededed}
+.links a:hover{color:var(--yellow)}
+
+main{max-width:1120px;margin:auto;padding:2.5rem 1.25rem 3.5rem}
+.intro h1{font-size:clamp(2rem,4.5vw,3.2rem);line-height:1;letter-spacing:-.04em;margin:0 0 .6rem;text-transform:uppercase}
+.intro p{color:var(--muted);font-size:1.08rem;margin:0 0 2rem;max-width:640px}
+.intro h1::after{content:"";display:block;width:110px;height:7px;background:var(--yellow);border-radius:99px;margin-top:.8rem}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.1rem}
+.post-card{display:flex;flex-direction:column;gap:.45rem;padding:1.3rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--gray);text-decoration:none;transition:transform .15s ease,border-color .15s ease}
+.post-card:hover{transform:translateY(-2px);border-color:#000}
+.post-card h2{font-size:1.2rem;line-height:1.25;margin:.2rem 0 0}
+.post-card p{margin:0;color:var(--muted);font-size:.95rem}
+.post-card time{margin-top:auto;font-size:.8rem;color:var(--muted)}
+.tag{align-self:flex-start;display:inline-block;background:#000;color:var(--yellow);font-size:.7rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:.25rem .55rem;border-radius:6px}
+.empty{color:var(--muted)}
+.pager{display:flex;justify-content:space-between;margin-top:2rem;font-weight:800}
+
+.post article{max-width:740px;margin:auto}
+.post-kicker{display:flex;align-items:center;gap:.7rem;color:var(--muted);font-size:.9rem;margin:0 0 .8rem}
+.post h1{font-size:clamp(1.9rem,4.2vw,2.8rem);line-height:1.08;letter-spacing:-.035em;margin:0 0 1rem}
+.lede{font-size:1.2rem;color:#333;margin:0 0 1.4rem}
+.callout{background:#fff8d6;border-left:6px solid var(--yellow);padding:1rem 1.2rem;border-radius:10px;margin:0 0 1.8rem}
+.post-body h2{font-size:1.45rem;line-height:1.2;margin:2.2rem 0 .7rem;letter-spacing:-.02em}
+.post-body h3{font-size:1.12rem;margin:1.5rem 0 .4rem}
+.post-body p,.post-body li{font-size:1.05rem}
+.post-body a,.sources a{color:#000;text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:3px}
+.post-body table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}
+.post-body th,.post-body td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.post-body th{background:var(--gray)}
+.sources{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.9rem}
+.sources h2{font-size:1rem;text-transform:uppercase;letter-spacing:.05em}
+.cta{margin:2.5rem 0 1rem;background:var(--black);color:#fff;border-radius:var(--radius);padding:1.4rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.cta p{margin:0;max-width:430px}
+.btn{display:inline-block;background:var(--yellow);color:#000;font-weight:900;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;padding:.85rem 1.1rem;border-radius:12px}
+.btn:hover{background:#ffe15a}
+.back a{font-weight:800}
+
+.footer{background:var(--charcoal);color:#d6d6d6;font-size:.92rem}
+.footer-inner{max-width:1120px;margin:auto;padding:2rem 1.25rem}
+.footer a{color:var(--yellow)}
+.footer .small{font-size:.8rem;color:#a9a9a9}
